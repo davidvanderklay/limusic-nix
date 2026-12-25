@@ -15,9 +15,10 @@
         let
           pkgs = import nixpkgs { inherit system; };
           limusic = pkgs.callPackage ./package.nix { };
+          limusic-beta = pkgs.callPackage ./package-beta.nix { };
         in
         {
-          inherit limusic;
+          inherit limusic limusic-beta;
           default = limusic;
         }
       );
@@ -30,10 +31,18 @@
           type = "app";
           program = "${toString self.packages.${system}.default}/bin/limusic";
         };
+        limusic-beta = {
+          meta = {
+            description = "Limusic 2.0 beta desktop app";
+          };
+          type = "app";
+          program = "${toString self.packages.${system}.limusic-beta}/bin/limusic-beta";
+        };
       });
 
       checks = forAllSystems (system: {
         limusic = self.packages.${system}.default;
+        limusic-beta = self.packages.${system}.limusic-beta;
       });
     };
 }
