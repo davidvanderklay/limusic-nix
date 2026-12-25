@@ -7,10 +7,10 @@
 }:
 
 let
-  version = "1.5.0";
+  version = "1.6.0";
   src = fetchurl {
     url = "https://github.com/SimoHypers/limusic/releases/download/v${version}/limusic_${version}_amd64.AppImage";
-    hash = "sha256-RutvHVnzA6bzR9mCs/8pHlctHFvbxXEYXGjp0tIlXtQ=";
+    hash = "sha256-BaJDz/7whzb64q4adQ5I78g+d0ffWs2A83rCs9BnvVc=";
   };
   contents = appimageTools.extract {
     pname = "limusic";
